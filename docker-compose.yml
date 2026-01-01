@@ -77,13 +77,20 @@ services:
       - ./apps:/workspace/apps
       - ./requirements.txt:/workspace/requirements.txt
       - spark_home:/opt/spark
+      - ./jupyter/scala-predef.sc:/opt/scala-predef.sc:ro
+
     command: >
-      bash -lc "export PYTHONPATH=/opt/spark/python:$(ls /opt/spark/python/lib/py4j-*.zip) &&
-      mkdir -p /workspace/notebooks &&
-      jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root
-      --IdentityProvider.token=spark --ServerApp.password=''
-      --ServerApp.allow_origin='*' --ServerApp.disable_check_xsrf=True
+      bash -lc "mkdir -p /workspace/notebooks &&
+      jupyter lab
+      --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+      --ServerApp.token=''
+      --ServerApp.password=''
+      --ServerApp.disable_check_xsrf=True
+      --ServerApp.allow_origin='*'
+      --ServerApp.allow_remote_access=True
+      --ServerApp.trust_xheaders=True
       --notebook-dir=/workspace/notebooks"
+
 
 volumes:
   spark_home:
