@@ -1,0 +1,6 @@
+jupyterlab-lsp
+python-lsp-server[all]
+jedi
+pyls-isort
+pylsp-mypy
+pylsp-rope
